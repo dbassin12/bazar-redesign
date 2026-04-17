@@ -302,26 +302,26 @@
     }
 
     /* ─── Section separators ────────────────────────────── */
-    .section { padding: 140px 0; }
-    .section--tight { padding: 96px 0; }
+    .section { padding: 110px 0; }
+    .section--tight { padding: 80px 0; }
     .section + .section { border-top: 1px solid var(--rule); }
-    @media (max-width: 720px) { .section { padding: 80px 0; } }
+    @media (max-width: 720px) { .section { padding: 72px 0; } }
 
-    /* ─── Arrivals grid (asymmetric 4-up) ──────────────── */
+    /* ─── Arrivals grid (gentle asymmetric 4-up) ──────── */
     .arrivals {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr 0.9fr 1.1fr;
-      gap: 2px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 16px;
       padding: 0 32px;
     }
-    .arrivals .card:nth-child(2) { margin-top: 64px; }
-    .arrivals .card:nth-child(3) { margin-top: 24px; }
-    .arrivals .card:nth-child(4) { margin-top: 80px; }
+    .arrivals .card:nth-child(2) { margin-top: 28px; }
+    .arrivals .card:nth-child(3) { margin-top: 10px; }
+    .arrivals .card:nth-child(4) { margin-top: 40px; }
 
     @media (max-width: 920px) {
       .arrivals { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
       .arrivals .card:nth-child(n) { margin-top: 0; }
-      .arrivals .card:nth-child(even) { margin-top: 48px; }
+      .arrivals .card:nth-child(even) { margin-top: 32px; }
     }
 
     .card {
@@ -386,7 +386,7 @@
       min-height: 90vh;
       display: flex;
       align-items: stretch;
-      background: #0e0e0e;
+      background: #0a0a0a;
       color: #fff;
       overflow: hidden;
     }
@@ -396,8 +396,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.65;
-      filter: saturate(0.85);
+      opacity: 0.52;
+      filter: saturate(0.85) brightness(0.9);
+    }
+    .editorial::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.4) 70%, rgba(0,0,0,0.75) 100%),
+        linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 45%);
+      pointer-events: none;
     }
     .editorial__content {
       position: relative;
@@ -408,6 +418,7 @@
       gap: 40px;
       width: 100%;
       align-content: space-between;
+      text-shadow: 0 1px 24px rgba(0,0,0,0.25);
     }
     .editorial__eyebrow {
       font-family: var(--sans);
@@ -541,26 +552,27 @@
       .spotlight__copy { padding: 40px 0 0 0; }
     }
 
-    /* ─── The Grid (8-up asymmetric) ────────────────────── */
+    /* ─── The Grid (dense uniform 5-up) ─────────────────── */
     .grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 40px 16px;
       padding: 0 32px;
     }
-    .grid .card.sz-sm { grid-column: span 3; }
-    .grid .card.sz-md { grid-column: span 4; }
-    .grid .card.sz-lg { grid-column: span 5; }
-    .grid .card.sz-xl { grid-column: span 7; }
-    .grid .card.sz-3  { grid-column: span 3; }
-    .grid .card.offset-down { margin-top: 72px; }
-    .grid .card.offset-down-sm { margin-top: 40px; }
+    .grid .card { grid-column: span 1; }
+    .grid .card.offset-down    { margin-top: 36px; }
+    .grid .card.offset-down-sm { margin-top: 18px; }
 
-    @media (max-width: 920px) {
-      .grid { grid-template-columns: 1fr 1fr; padding: 0 20px; gap: 48px 16px; }
-      .grid .card.sz-sm, .grid .card.sz-md, .grid .card.sz-lg, .grid .card.sz-xl, .grid .card.sz-3 { grid-column: span 1; }
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr 1fr; padding: 0 20px; gap: 40px 14px; }
       .grid .card.offset-down, .grid .card.offset-down-sm { margin-top: 0; }
-      .grid .card.offset-down:nth-child(even) { margin-top: 32px; }
+      .grid .card.offset-down:nth-child(even) { margin-top: 24px; }
     }
 
     /* ─── Manifesto ─────────────────────────────────────── */
@@ -870,20 +882,20 @@
     </div>
 
     <div class="grid">
-      <a class="card sz-lg reveal" href="https://bazar.co/products/denim-jacket-laser-monogram">
+      <a class="card reveal" href="https://bazar.co/products/denim-jacket-laser-monogram">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/24995310_55281496_2048.jpg" alt="Denim Jacket Laser Monogram" />
         </div>
         <div class="card__meta">
           <div>
-            <div class="card__name">Denim Jacket, <em style="font-style:italic">laser-cut monogram</em></div>
+            <div class="card__name">Denim Jacket, <em style="font-style:italic">laser monogram</em></div>
             <span class="card__brand">Outerwear</span>
           </div>
           <div class="card__price">$790</div>
         </div>
       </a>
 
-      <a class="card sz-3 offset-down reveal delay-1" href="https://bazar.co/products/mushroom">
+      <a class="card offset-down reveal delay-1" href="https://bazar.co/products/mushroom">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/MF24-JTS-001-01-FRONT_720x_c12a0c23-dca3-4ef6-9e5b-7ca8a19bb358.jpg" alt="Mushroom Goddess Tee" />
         </div>
@@ -896,7 +908,7 @@
         </div>
       </a>
 
-      <a class="card sz-sm offset-down-sm reveal delay-2" href="https://bazar.co/products/pentathlon">
+      <a class="card offset-down-sm reveal delay-2" href="https://bazar.co/products/pentathlon">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/MF24-JTS-001-04_02_800x_1b0e7291-6214-4b17-876d-42eee8cbda35.jpg" alt="Pentathlon Tee" />
         </div>
@@ -909,7 +921,7 @@
         </div>
       </a>
 
-      <a class="card sz-md reveal" href="https://bazar.co/products/dark-vintage-monogram-jeans">
+      <a class="card reveal delay-3" href="https://bazar.co/products/dark-vintage-monogram-jeans">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/ezgif-5-85fbd32317.jpg" alt="Dark Vintage Monogram Jeans" />
         </div>
@@ -922,7 +934,7 @@
         </div>
       </a>
 
-      <a class="card sz-md offset-down reveal delay-1" href="https://bazar.co/products/diagonial-striped-fluffy-zip-up-jumper-sweatshirt">
+      <a class="card offset-down reveal" href="https://bazar.co/products/diagonial-striped-fluffy-zip-up-jumper-sweatshirt">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/StripedFluffyZipUp1.jpg" alt="Diagonal Striped Fluffy Zip Up" />
         </div>
@@ -935,7 +947,7 @@
         </div>
       </a>
 
-      <a class="card sz-md reveal delay-2" href="https://bazar.co/products/olympic">
+      <a class="card reveal delay-1" href="https://bazar.co/products/olympic">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/5741c1013d651c42e4de4428df7c483b9b8352e1939a1285aaf0a3aecbc3ef56.jpg" alt="Olympic Rings Sweatshirt" />
         </div>
@@ -948,7 +960,7 @@
         </div>
       </a>
 
-      <a class="card sz-3 reveal" href="https://bazar.co/products/rubberpatch">
+      <a class="card offset-down-sm reveal delay-2" href="https://bazar.co/products/rubberpatch">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/MF24-JTS-027-02_01_1920x_982b5b64-b7c1-40e8-b610-3ed9defc3009.jpg" alt="Casa Sport Evergreen Rubber Patch Oversized Tee" />
         </div>
@@ -961,7 +973,7 @@
         </div>
       </a>
 
-      <a class="card sz-3 offset-down-sm reveal delay-1" href="https://bazar.co/products/leaning">
+      <a class="card reveal delay-3" href="https://bazar.co/products/leaning">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/MF24-JTS-001-09_02_800x_9a9e6fc9-d383-4704-a8c1-ccca962e1f7a.jpg" alt="Leaning Column Tee" />
         </div>
@@ -974,7 +986,7 @@
         </div>
       </a>
 
-      <a class="card sz-3 reveal delay-2" href="https://bazar.co/products/drawing">
+      <a class="card offset-down reveal" href="https://bazar.co/products/drawing">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/MF24-JTS-001-03_02_800x_b214170e-5c1e-48a9-abe4-6d6f0f55b173.jpg" alt="Tennis Play In Progress Tee" />
         </div>
@@ -987,7 +999,7 @@
         </div>
       </a>
 
-      <a class="card sz-3 offset-down reveal delay-3" href="https://bazar.co/products/unique-games-shirt">
+      <a class="card reveal delay-1" href="https://bazar.co/products/unique-games-shirt">
         <div class="card__imgwrap">
           <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/U-MF24-SH-006-06_02_800x_05d70268-12b6-4eb1-a357-c612220d70d0.jpg" alt="Unique Games Shirt" />
         </div>
@@ -997,6 +1009,45 @@
             <span class="card__brand">Silk Shirt</span>
           </div>
           <div class="card__price">$850</div>
+        </div>
+      </a>
+
+      <a class="card offset-down-sm reveal delay-2" href="https://bazar.co/products/temple">
+        <div class="card__imgwrap">
+          <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/CBLN-MS117_V1.jpg" alt="Crayon Temple Tennis Club Tee" />
+        </div>
+        <div class="card__meta">
+          <div>
+            <div class="card__name">Temple <em style="font-style:italic">Tennis Club</em></div>
+            <span class="card__brand">Crayon</span>
+          </div>
+          <div class="card__price">$250</div>
+        </div>
+      </a>
+
+      <a class="card reveal delay-3" href="https://bazar.co/products/laurel-olympique-jumper-zip-up">
+        <div class="card__imgwrap">
+          <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/LAURIEL_OLYMPIQUE_JUMPER1.jpg" alt="Laurel Olympique Jumper Zip Up" />
+        </div>
+        <div class="card__meta">
+          <div>
+            <div class="card__name">Laurel Olympique, <em style="font-style:italic">zip up</em></div>
+            <span class="card__brand">Knitwear</span>
+          </div>
+          <div class="card__price">$995</div>
+        </div>
+      </a>
+
+      <a class="card offset-down reveal" href="https://bazar.co/products/knowledge">
+        <div class="card__imgwrap">
+          <img class="card__img" loading="lazy" src="https://bazar.co/cdn/shop/files/w2000_q80.jpg" alt="The Road to Knowledge Tee" />
+        </div>
+        <div class="card__meta">
+          <div>
+            <div class="card__name">The Road to <em style="font-style:italic">Knowledge</em></div>
+            <span class="card__brand">T-Shirt</span>
+          </div>
+          <div class="card__price">$250</div>
         </div>
       </a>
     </div>
